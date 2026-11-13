@@ -1,0 +1,169 @@
+Renzo Rodriguez
+
+Ideas
+
+Allow for parlays
+    Adding multiple players to a bet
+    Creating a probability based on that
+
+Individual Player Bets
+    Add customization to whatever probability you want
+    List of Filters
+        While Starter
+        While Playing x Minutes
+        Against x and below ranked defense
+        Time frame, x year to x year
+        While shooting x amount of times
+    
+    Predict a likelyhood that they will hit
+    Confidence intervals/Z-score?
+    Probability based on a z-score of a player?
+
+Overall Mapping of the Program (2/26/2026):
+    run_betslip()
+        -> prints at the end
+        -> add_pick_flow() -> when "y"
+            -> returns a dict of the player and appends to a list
+            -> find_player_urls_by_name(name)
+                -> candidate_player_ids(name)
+                    -> return player ids
+                    -> normalize_name(name)
+                        -> return normalized name
+                -> player_url_from_id(pid)  
+                    -> return url
+                -> fetch_html_urllib(url)
+                    -> return html
+                -> get_player_page_identity(url, html)  
+                    -> return multiple players w similar ids
+                    -> get_years_range(url) 
+                        -> return first year last year in str
+                        -> get_years_from_player_page(html) 
+                            -> return first year last year tuple
+                            -> uncomment_tables(html)
+                                -> returnes html w/o comments
+            -> choose_player(matches)
+                ->  returns a dict of the player chosen
+            -> parse_season_input(season_input)
+                -> return player years
+            -> prompt_filters_for_market(market)
+                -> returns a dict of all the markets requested
+        -> run_pick(pick) -> for every pick in the list
+            -> returns a dict of the sample size, prob, market per player
+            -> get_multi_year_gamelogs(url, season, season)
+                -> returns a dataframe from the seasons gamelogs
+                -> get_season_gamelog(url, season)
+                    -> returns a gamelog dataframe from a season
+            -> add_market_column(multi year gamelogs, market)
+                -> returns a dataframe copy and a new market column
+            -> apply_filters(market column gamelogs, filters)
+                -> returns a dataframe copy of the filtered data
+
+Day-1
+    Found a way to create a table from the url of a BBALL Reference Page
+    Can compute probability based on the numbers given
+    Problems:
+        Have to find a way to search for players
+        BBALL Reference does not allow for bots to search
+        Needs to search manually and through the website url
+        Create a way to make URLs for
+            Hyphen/Jr. names
+            Create URLs in general
+            Players with the same URL, deciphering who is who
+            Players with similar names
+        Probability can improve
+            ex. want GIVEN player plays x AND does x probability player does x and/or x
+    GOALS:
+        Probability with given x variables
+        Customization for those variables
+        Seamless search option
+        Search with data from multiple years
+        Search for opponent ranking?
+        Compute probability with multiple players
+
+Day-2
+    Search engine
+    Normalize the names
+    Found players by using URLs
+    Format
+        1) input player names
+        2) creates a list of names and results to choose from (find_player_urls_by_name)
+        3) makes a list of ids using the names (candidate_player_ids)
+        4) makes a url from the id (player_url_from_id)
+        5) tries ????? but it makes an html from a url (fetch_html_urllib)
+        6) tries to get a players page (get_player_page_identity)
+        7) getting that players page it gets the url, name, years by (get_years_range)
+        8) gets the first and last years (get_years_from_player_page)
+        9) puts that into a url, name, year into a dict
+        prints out whether or not theres 0, 1, or many matches
+    Problems:
+        none yet
+    NEXT STEP:
+        select player from the set of players
+        get game logs of players
+        get multiple years
+        make filters
+        take multiple filters
+
+Day-3
+    selected a player from the set of players
+    got the game logs of those players
+    allows the choice of seasons
+    loads the rows in each season
+    user chooses market
+    user chooses line
+    user chooses filters (starter/minutes played) and FGA or 3PA if the market relates to them
+    prints out results
+    Format
+        1) prints out matches (choose_player)
+        2) allows user to choose a player based on the enumerated player number (choose_player (after while True:))
+        3) user chooses years by input
+        4) start and end seasons are created (parse_season_input)
+        5) gets multiple year gamelogs and puts that into a single dataframe (get_multi_year_gamelogs)
+        6) user chooses a market if its in MARKETS
+        7) the dataframe is copies into a new dataframe where what the user needs is added (add_market_column)
+        8) user adds the line
+        9) user selects what filters they want to add (prompt_filters_for_market)
+        10) the new dataframe is filtered based on those filters
+        11) puts in the probability that the filtered dataset is hitting
+        12) prints results
+    Problems:
+        maybe crashing?
+        if input is incorrect maybe not crash ask again?
+    NEXT STEP:
+        more filters
+        and/or?
+        MULTIPLE PLAYERS
+        unders
+
+Day-4
+    Problems:
+        player name does not exist -> crashes and restarts program
+        player name is not str -> crashes restarts program
+        year is incorrect -> import failed but program continues and crashes later
+        year does not exist -> crashes
+        invalid market -> crashes
+        line is not int/float -> crashes
+        filters not requested format -> crashes
+    Ideas:
+        parlay adds multiple players along w it?
+        maybe at the end ask if more players needed?
+        allows to edit parlays midway?
+        unders
+    created the ability to add picks
+    instead of using main we just call functions
+    seperated what what in the main into defs
+    created the ability to have unders
+    might honestly be almost finished???
+    uploaded to git
+    NEXT STEP:
+        more filters
+        the ability to select if the user wants filters
+        ADD A PICK TO MAKE SURE YOU DONT enter enter enter INTO OBLIVION
+        maybe alter picks mid-selection?
+        odds based on defense rank
+        add selection in the end i.e. if you have multiple players, select combined odds for 1 5 and 7
+
+Problems:
+    for some reason not allowing me to add picks
+    idek why
+    see later if it does
