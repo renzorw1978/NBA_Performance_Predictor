@@ -8,6 +8,7 @@ import urllib.request
 import urllib.error
 import time
 import math
+from io import StringIO
 
 #functions
 
@@ -74,7 +75,7 @@ def candidate_player_ids(full_name: str, max_try: int = 15) -> list[str]:
 def player_url_from_id(player_id: str) -> str:
     return f"https://www.basketball-reference.com/players/{player_id[0]}/{player_id}.html"
 
-#UNDERSTAND THIS
+#downloads the html
 def fetch_html_urllib(url:str) -> str:
     req = urllib.request.Request(url, headers=HEADERS, method="GET")
     with urllib.request.urlopen(req, timeout=20) as resp:
@@ -90,7 +91,7 @@ def get_player_page_identity(url: str, html: str) -> dict:
     name = m.group(1).strip() if m else None
 
     #captures metadata, specifically years
-    years = get_years_range(url)
+    years = get_years_range(html)
     
     return {"url": url, "name": name, "years": years}
 
@@ -126,7 +127,7 @@ def get_years_from_player_page(html: str) -> tuple[str | None, str | None]:
     html = uncomment_tables(html)
 
     try:
-        tables = pd.read_html(html)
+        tables = pd.read_html(StringIO(html))
     except Exception:
         return None, None
     
@@ -159,6 +160,7 @@ def get_years_range(html: str) -> str | None:
     return f"{first} to {last}"
 
 #picks a player from a list of candidates
+#used only in the terminal not flask
 def choose_player(matches: list[dict]) -> dict:
     if not matches:
         raise ValueError("No matches found.")
@@ -216,7 +218,7 @@ def get_season_gamelog(player_url: str, season: int) -> pd.DataFrame:
 
     #started is *
     if "GS" in gamelog.columns:
-        gamelog["START"] = (gamelog["GS"] == "*")
+        gamelog["START"] = gamelog["GS"].astype(str).str.strip().str.lower().isin(["*", "1", "1.0", "true"])
     else:
         gamelog["START"] = pd.NA
 
@@ -228,6 +230,7 @@ def get_season_gamelog(player_url: str, season: int) -> pd.DataFrame:
     return gamelog
 
 #gets multiple years gamelogs from a players url
+#used only in the terminal not flask
 def get_multi_year_gamelogs(player_url: str, start_season: int, end_season: int) -> pd.DataFrame:
     #combines a dataframe
     all_logs = []
@@ -247,6 +250,7 @@ def get_multi_year_gamelogs(player_url: str, start_season: int, end_season: int)
     return pd.concat(all_logs, ignore_index=True)
 
 #user friendly input to support 3 options
+#used only in the terminal not flask
 def parse_season_input(s: str) -> tuple[int, int]:
     s = s.strip().lower()
 
@@ -293,6 +297,7 @@ def add_market_column(df, market:str) -> tuple[pd.DataFrame, str]:
     raise ValueError("Unknown market.")
 
 #prompt filter that lets the user choose filters based on what they want
+#used only in the terminal not flask
 def prompt_filters_for_market(market: str) -> dict:
     #returns a dict of filter settings
     #None means no filter in dict
@@ -330,7 +335,7 @@ def apply_filters(df: pd.DataFrame, filters: dict) -> pd.DataFrame:
         d = d[d["MP"] >= filters["min_mp"]]
 
     if filters.get("started") is not None:
-        d = d[d["START"] >= filters["started"]]
+        d = d[d["START"] == filters["started"]]
 
     if filters.get("min_fga") is not None and "FGA" in d.columns:
         d = d[d["FGA"] >= filters["min_fga"]]
@@ -340,8 +345,12 @@ def apply_filters(df: pd.DataFrame, filters: dict) -> pd.DataFrame:
 
     return d    
 
-def run_pick(pick: dict) -> dict:
-    df_logs = get_multi_year_gamelogs(pick["player_url"], pick["seasons"][0], pick["seasons"][1])
+def run_pick(pick: dict, df_logs: pd.DataFrame | None = None) -> dict:
+    # Flask can supply cached/downloaded logs; terminal usage still loads its own.
+    if df_logs is None:
+        df_logs = get_multi_year_gamelogs(pick["player_url"], pick["seasons"][0], pick["seasons"][1])
+    if df_logs.empty:
+        return {"sample_size": 0, "prob": None, "col": None}
     
     #df2 is a new dataframe with a market added to it, col is the market itself
     df2, col = add_market_column(df_logs, pick["market"])
@@ -360,9 +369,11 @@ def run_pick(pick: dict) -> dict:
     else:
         prob = float((df_filt[col] < pick["line"]).mean())
     
-    return {"sample_size": n, "prob": float(prob), "col": col}
+    return {"sample_size": n, "prob": float(prob), "col": col,
+            "hits": int(round(prob * n)), "average": float(df_filt[col].mean())}
 
 #pick loop (basically what you had before but repeats it)
+#used only in the terminal not flask
 def add_pick_flow() -> dict:
     player_name = input("Enter player name: ").strip()
     matches = find_player_urls_by_name(player_name)
@@ -399,6 +410,7 @@ def add_pick_flow() -> dict:
     }
 
 #runs the betslip totally (basically runs the main)
+#used only in the terminal not flask
 def run_betslip():
     slip = []
 
