@@ -169,18 +169,29 @@ Problems:
     see later if it does
 
 Day-5
-    Added flask to it now it is a clear website
-    Need to work on 7 things
-    Correctness -> make sure code is right and nothing produces incorrect data
-    Input flow -> reusable prompts that repeat and not crash the program
-    Data reliability -> showing which data is used
-    Betslip controls -> revising, editing, changing certain picks
-    Reporting -> counts, historical rates, uncertanty and data coverage
-    More context -> recent games, home/away, opponent, defensive metrics
-    Testing -> using a test set and a validation set
-    Betslip controls are complete in flask
-    Input flow is complete in flask
-    I am sure the data is correct we just have to make sure of it later on
-    I feel like the data is reliable
-
-
+    added flask to it now it is a clear website
+    need to work on 7 things
+    correctness -> make sure code is right and nothing produces incorrect data
+    input flow -> reusable prompts that repeat and not crash the program
+    data reliability -> showing which data is used
+    betslip controls -> revising, editing, changing certain picks
+    reporting -> counts, historical rates, uncertanty and data coverage
+    more context -> recent games, home/away, opponent, defensive metrics
+    testing -> using a test set and a validation set
+    betslip controls are complete in flask
+    input flow is complete in flask
+    i am sure the data is correct we just have to make sure of it later on
+    things need to work on for correctness
+    removing the half point restriction
+    adding some regression tests
+    checking less common cases like names or missing stats (shouldnt be missing stats)
+    i feel like the data is reliable
+    but i need a refresh button to read bball reference again to include new games
+    timestamp to tell us when the last read was
+    loaded season list, showing which season was successfully loaded
+    a saved html test file to check for things without using bball reference
+    reporting complete
+    stat line instead of defaulting to 25.5 make it so that its the average of that market
+    averages are not 0.5, so changed it so that its always 0.5
+    NEXT STEP:
+        live edits

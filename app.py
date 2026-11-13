@@ -7,7 +7,7 @@ import os
 import secrets
 from uuid import uuid4
 
-from flask import Flask, abort, flash, redirect, render_template, request, session, url_for
+from flask import Flask, abort, flash, jsonify, redirect, render_template, request, session, url_for
 import pandas as pd
 
 import nbabetting as nba
@@ -161,6 +161,40 @@ def demo():
     return redirect(url_for("index", _anchor="pick-builder"))
 
 
+@app.post("/average")
+def average_line():
+    """Suggest a line from the player's selected seasons, before game filters."""
+    try:
+        pick_id = request.form.get("pick_id", "")
+        if pick_id:
+            pick = next((p for p in session.get("slip", []) if p["id"] == pick_id), None)
+            if pick is None:
+                raise ValueError("This pick no longer exists.")
+            player_url = pick["player_url"]
+        else:
+            matches = session.get("matches", [])
+            index = int(request.form.get("player", "-1"))
+            if not 0 <= index < len(matches):
+                raise ValueError("Select a player first.")
+            player_url = matches[index]["url"]
+        market = request.form.get("market", "")
+        if market not in nba.MARKETS:
+            raise ValueError("Choose a valid market.")
+        result = analyze({"player_url": player_url, "market": market,
+                          "seasons": parse_seasons(request.form.get("seasons", "")),
+                          "filters": {}, "line": 0, "side": "OVER"})
+        if "error" in result:
+            return jsonify(error=result["error"], warnings=result["warnings"]), 422
+        return jsonify(average=round(result["average"], 1),
+                       suggested_line=math.floor(result["average"]) + 0.5,
+                       sample_size=result["sample_size"], warnings=result["warnings"])
+    except (ValueError, TypeError) as error:
+        return jsonify(error=str(error)), 400
+    except Exception:
+        app.logger.exception("Average lookup failed")
+        return jsonify(error="Could not load an average. You can enter a stat line manually."), 422
+
+
 @app.get("/picks/<pick_id>/edit")
 def edit_pick(pick_id):
     pick = next((p for p in session.get("slip", []) if p["id"] == pick_id), None)
@@ -204,8 +238,6 @@ def save_pick():
             if key in nba.MARKETS[market]["filters"]:
                 filters[key] = number(request.form, key, label, integer=True, optional=True)
         line = number(request.form, "line", "Line")
-        if line % 1 != 0.5:
-            raise ValueError("Use a half-point line such as 25.5. Whole-number lines will be added with push handling in a later update.")
         pick = {"id": pick_id or uuid4().hex, "player_name": player["name"], "player_url": player["url"],
                 "market": market, "side": side, "line": line,
                 "seasons": parse_seasons(request.form.get("seasons", "")), "filters": filters}

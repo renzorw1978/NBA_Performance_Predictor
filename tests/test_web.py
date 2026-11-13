@@ -57,7 +57,7 @@ class WebFlowTests(unittest.TestCase):
     def test_invalid_input_preserves_existing_slip(self):
         self.post("/demo")
         self.post("/picks", **self.pick())
-        for changes in ({"line": "nan"}, {"line": "25"}, {"seasons": "2026-2021"},
+        for changes in ({"line": "nan"}, {"line": "-1"}, {"seasons": "2026-2021"},
                         {"market": "NOPE"}, {"side": "typo"}, {"min_mp": "-5"},
                         {"seasons": "last 0"}, {"player": "99"}):
             response = self.post("/picks", **self.pick(**changes))
@@ -88,6 +88,51 @@ class WebFlowTests(unittest.TestCase):
         self.assertEqual(result["hits"], 0)
         self.assertEqual(result["average"], 14)
         self.assertIsNone(nba.run_pick(pick, df_logs=pd.DataFrame())["prob"])
+
+    def test_average_uses_selected_market_and_weighted_games(self):
+        with self.client.session_transaction() as session:
+            session["matches"] = [{"name": "Fixture Player", "url": "fixture", "years": "2025-2026"}]
+        logs = [pd.DataFrame({"PTS": [10, 20], "TRB": [2, 4]}),
+                pd.DataFrame({"PTS": [30], "TRB": [6]})]
+        with patch("app.nba.get_season_gamelog", side_effect=logs):
+            response = self.post("/average", **self.pick(seasons="2025-2026", market="PR", min_mp="40"))
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json["average"], 24.0)
+        self.assertEqual(response.json["sample_size"], 3)
+
+    def test_average_failure_validation_and_saved_edit(self):
+        self.post("/demo")
+        self.assertEqual(self.post("/average", **self.pick(market="NOPE")).status_code, 400)
+        self.post("/picks", **self.pick(line="20"))
+        with self.client.session_transaction() as session:
+            pick_id = session["slip"][0]["id"]
+            self.assertEqual(session["slip"][0]["line"], 20)
+            session["matches"] = []
+        response = self.post("/average", **self.pick(pick_id=pick_id, market="REB"))
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json["average"], round(demo_logs()["TRB"].mean(), 1))
+        edited = self.client.get(f"/picks/{pick_id}/edit")
+        self.assertIn(b'value="20.0"', edited.data)
+        with patch("app.analyze", return_value={"error": "No data", "warnings": []}):
+            self.assertEqual(self.post("/average", **self.pick(pick_id=pick_id)).status_code, 422)
+
+    def test_average_line_can_be_saved_and_analyzed(self):
+        self.post("/demo")
+        value = self.post("/average", **self.pick()).json["suggested_line"]
+        self.assertEqual(self.post("/picks", **self.pick(line=str(value))).status_code, 200)
+        response = self.post("/calculate")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b"HISTORICAL HIT RATE", response.data)
+
+    def test_suggested_line_uses_half_point_from_unrounded_average(self):
+        self.post("/demo")
+        for average, expected in ((25.2, 25.5), (25.8, 25.5), (25.0, 25.5),
+                                  (25.99, 25.5), (0.0, 0.5), (26.2, 26.5)):
+            with self.subTest(average=average):
+                with patch("app.analyze", return_value={"average": average, "sample_size": 10, "warnings": []}):
+                    response = self.post("/average", **self.pick())
+                self.assertEqual(response.json["suggested_line"], expected)
+                self.assertEqual(response.json["average"], round(average, 1))
 
 
 if __name__ == "__main__":

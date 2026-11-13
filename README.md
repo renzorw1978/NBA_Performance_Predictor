@@ -25,7 +25,15 @@ This is a local development website, bound to your computer's loopback address.
 2. Select a candidate and enter a season ending year, range, or `last 3`.
    `2026` means 2025–26; `2027` means 2026–27. `last 3` includes the ongoing
    season using October as the season rollover month.
-3. Choose a market, over/under, and a half-point line such as `25.5`.
+3. Choose a market and over/under. The stat line uses the .5 midpoint of the
+   player's average's whole-number interval for the selected market and seasons,
+   before filters: 25.2, 25.8, and exactly 25 all suggest 25.5. The actual average
+   is shown separately, rounded to one decimal.
+   Changing the player, market, or seasons updates the suggestion. You can enter
+   any nonnegative line yourself or click **Use suggested line** to restore it.
+   Saved picks keep their existing line when opened for editing. If data cannot
+   be loaded, enter a line manually. Over includes the threshold (`20` means
+   `20+`); under excludes it (`under 20` means 19 or fewer for integer stats).
 4. Optionally expand the game filters, then add the pick.
 5. Add more picks, edit/remove existing ones, and select **Analyze betslip**.
 
@@ -57,8 +65,8 @@ environment variable to a long random value. Game logs are cached in process mem
 - Search and calculations run synchronously. Large season ranges can take time.
 - Failed seasons are excluded with visible warnings. A result may use only part
   of the requested range.
-- This first web version accepts half-point lines only; whole-number push handling
-  remains future work. The original CLI's threshold behavior is unchanged.
+- Lines are thresholds: over is `>=` and under is `<`, matching the original CLI.
+  Whole-number lines use the intended X+ convention rather than push settlement.
 - Results are historical hit rates, not calibrated future-game probabilities.
   Combined estimates multiply individual rates under an independence assumption;
   related or duplicate picks violate that assumption.

@@ -39,7 +39,7 @@
         <section class="panel" id="pick-builder">
           <div class="section-heading"><span class="step">02</span><div><p class="eyebrow">SET THE CONDITIONS</p><h2>{{ 'Edit your pick' if editing else 'Build your pick' }}</h2></div></div>
           {% if matches or editing %}
-          <form method="post" action="{{ url_for('save_pick') }}" id="pick-form">
+          <form method="post" action="{{ url_for('save_pick') }}" id="pick-form" data-average-url="{{ url_for('average_line') }}">
             {{ token() }}<input type="hidden" name="pick_id" value="{{ form.get('pick_id', '') }}">
             {% if editing %}<div class="selected-player"><span class="avatar" aria-hidden="true">{{ editing.player_name[:1] }}</span><div><strong>{{ editing.player_name }}</strong><p class="help">Editing an existing pick</p></div></div>
             {% else %}<label for="player">Select player</label><select id="player" name="player" required>{% for player in matches %}<option value="{{ loop.index0 }}" {% if form.get('player', '0')|string == loop.index0|string %}selected{% endif %}>{{ player.name }} · {{ player.years or 'Career years unavailable' }}</option>{% endfor %}</select>{% endif %}
@@ -48,7 +48,7 @@
               <div><label for="market">Stat market</label><select id="market" name="market">{% for code, config in markets.items() %}<option value="{{ code }}" {% if form.get('market', 'PTS') == code %}selected{% endif %}>{{ code }} · {{ config.label }}</option>{% endfor %}</select></div>
               <div><label for="side">Side</label><select id="side" name="side"><option value="OVER" {% if form.get('side', 'OVER') == 'OVER' %}selected{% endif %}>Over</option><option value="UNDER" {% if form.get('side') == 'UNDER' %}selected{% endif %}>Under</option></select></div>
             </div>
-            <div class="field"><label for="line">Stat line</label><input id="line" type="number" name="line" min="0.5" step="1" value="{{ form.get('line', '25.5') }}" required><p class="help">Half-point lines for this first version, such as 25.5.</p></div>
+            <div class="field"><label for="line">Stat line</label><input id="line" type="number" name="line" min="0" step="any" value="{{ form.get('line', '') }}" placeholder="Suggested half-point line" required><p class="help">Defaults to the .5 line in the average's whole-number interval, before filters (25.2 or 25.8 → 25.5). You can enter your own line. Over includes the line (20 means 20+); under excludes it.</p><p class="help" id="average-status" role="status" aria-live="polite"></p><button class="text-button" type="button" id="use-average">Use suggested line</button></div>
             <details {% if form.get('min_mp') or form.get('started') or form.get('min_fga') or form.get('min_3pa') %}open{% endif %}><summary>Game filters <span>OPTIONAL</span></summary><div class="filter-fields">
               <p class="help">Only games matching every selected condition will count.</p>
               <div class="form-grid"><div><label for="min_mp">Minimum minutes</label><input id="min_mp" type="number" name="min_mp" min="0" step="any" placeholder="Any" value="{{ form.get('min_mp', '') }}"></div><div><label for="started">Starting status</label><select id="started" name="started"><option value="">All games</option><option value="yes" {% if form.get('started') == 'yes' %}selected{% endif %}>Starter only</option><option value="no" {% if form.get('started') == 'no' %}selected{% endif %}>Bench only</option></select></div></div>
