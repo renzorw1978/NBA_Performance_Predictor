@@ -167,3 +167,20 @@ Problems:
     for some reason not allowing me to add picks
     idek why
     see later if it does
+
+Day-5
+    Added flask to it now it is a clear website
+    Need to work on 7 things
+    Correctness -> make sure code is right and nothing produces incorrect data
+    Input flow -> reusable prompts that repeat and not crash the program
+    Data reliability -> showing which data is used
+    Betslip controls -> revising, editing, changing certain picks
+    Reporting -> counts, historical rates, uncertanty and data coverage
+    More context -> recent games, home/away, opponent, defensive metrics
+    Testing -> using a test set and a validation set
+    Betslip controls are complete in flask
+    Input flow is complete in flask
+    I am sure the data is correct we just have to make sure of it later on
+    I feel like the data is reliable
+
+
