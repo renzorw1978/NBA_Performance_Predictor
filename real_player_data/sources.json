@@ -1,0 +1,92 @@
+{
+  "description": "Actual regular-season player logs; fixed example 10+ point legs.",
+  "sources": [
+    {
+      "player": "LeBron James",
+      "season": 2024,
+      "url": "https://www.basketball-reference.com/players/j/jamesle01/gamelog/2024",
+      "downloaded_at_utc": "2026-11-16T20:54:17.182420+00:00",
+      "rows": 82,
+      "games_with_points": 71
+    },
+    {
+      "player": "LeBron James",
+      "season": 2025,
+      "url": "https://www.basketball-reference.com/players/j/jamesle01/gamelog/2025",
+      "downloaded_at_utc": "2026-11-16T20:54:19.373837+00:00",
+      "rows": 82,
+      "games_with_points": 70
+    },
+    {
+      "player": "Stephen Curry",
+      "season": 2024,
+      "url": "https://www.basketball-reference.com/players/c/curryst01/gamelog/2024",
+      "downloaded_at_utc": "2026-11-16T20:54:22.276289+00:00",
+      "rows": 82,
+      "games_with_points": 74
+    },
+    {
+      "player": "Stephen Curry",
+      "season": 2025,
+      "url": "https://www.basketball-reference.com/players/c/curryst01/gamelog/2025",
+      "downloaded_at_utc": "2026-11-16T20:54:24.454231+00:00",
+      "rows": 82,
+      "games_with_points": 70
+    },
+    {
+      "player": "Nikola Jokic",
+      "season": 2024,
+      "url": "https://www.basketball-reference.com/players/j/jokicni01/gamelog/2024",
+      "downloaded_at_utc": "2026-11-16T20:54:26.613572+00:00",
+      "rows": 82,
+      "games_with_points": 79
+    },
+    {
+      "player": "Nikola Jokic",
+      "season": 2025,
+      "url": "https://www.basketball-reference.com/players/j/jokicni01/gamelog/2025",
+      "downloaded_at_utc": "2026-11-16T20:54:28.779108+00:00",
+      "rows": 82,
+      "games_with_points": 70
+    },
+    {
+      "player": "Jayson Tatum",
+      "season": 2024,
+      "url": "https://www.basketball-reference.com/players/t/tatumja01/gamelog/2024",
+      "downloaded_at_utc": "2026-11-16T20:54:31.687856+00:00",
+      "rows": 82,
+      "games_with_points": 74
+    },
+    {
+      "player": "Jayson Tatum",
+      "season": 2025,
+      "url": "https://www.basketball-reference.com/players/t/tatumja01/gamelog/2025",
+      "downloaded_at_utc": "2026-11-16T20:54:33.857710+00:00",
+      "rows": 82,
+      "games_with_points": 72
+    },
+    {
+      "player": "Giannis Antetokounmpo",
+      "season": 2024,
+      "url": "https://www.basketball-reference.com/players/a/antetgi01/gamelog/2024",
+      "downloaded_at_utc": "2026-11-16T20:54:36.682239+00:00",
+      "rows": 82,
+      "games_with_points": 73
+    },
+    {
+      "player": "Giannis Antetokounmpo",
+      "season": 2025,
+      "url": "https://www.basketball-reference.com/players/a/antetgi01/gamelog/2025",
+      "downloaded_at_utc": "2026-11-16T20:54:39.773444+00:00",
+      "rows": 82,
+      "games_with_points": 67
+    }
+  ],
+  "sha256": {
+    "jamesle01.csv": "9962ec270b9fd9f4334cfe96dbeb11ba7c826439cffe6b66853a67f284091f62",
+    "curryst01.csv": "a78ff954372f99fe6d8010431de31f2b369d349980cbcd472ae3817b34ebe493",
+    "jokicni01.csv": "3093e15c06e6c42924a02c2ca1d817fd2fdad8c0044a3b4d8833c1182b171ce8",
+    "tatumja01.csv": "dd9f26bbea94d6e7c3ac4bd06a7e27314343bb40407d5da8222dc945a435262a",
+    "antetgi01.csv": "3b99daf3b255ddb5c197dcce20bd9ee43a9739a17a7da9d7c1adc85511ce9cca"
+  }
+}

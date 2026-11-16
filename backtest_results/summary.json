@@ -1,0 +1,64 @@
+{
+  "threshold": 0.7,
+  "shared_dates": 400,
+  "skipped_dates": 30,
+  "evaluated_bets": 370,
+  "accepted_bets": 370,
+  "rejected_bets": 0,
+  "wins": 271,
+  "losses": 99,
+  "observed_win_rate": 0.7324324324324324,
+  "mean_estimate": 0.7470048211643107,
+  "expected_wins": 276.39178383079496,
+  "legs_hit_counts": {
+    "0": 0,
+    "1": 0,
+    "2": 2,
+    "3": 14,
+    "4": 83,
+    "5": 271
+  },
+  "data_source": "FICTIONAL DEMO",
+  "picks": [
+    {
+      "player_name": "Fictional player 1",
+      "player_url": "demo-0",
+      "market": "PTS",
+      "side": "OVER",
+      "line": 19.5,
+      "filters": {}
+    },
+    {
+      "player_name": "Fictional player 2",
+      "player_url": "demo-1",
+      "market": "PTS",
+      "side": "OVER",
+      "line": 19.5,
+      "filters": {}
+    },
+    {
+      "player_name": "Fictional player 3",
+      "player_url": "demo-2",
+      "market": "PTS",
+      "side": "OVER",
+      "line": 19.5,
+      "filters": {}
+    },
+    {
+      "player_name": "Fictional player 4",
+      "player_url": "demo-3",
+      "market": "PTS",
+      "side": "OVER",
+      "line": 19.5,
+      "filters": {}
+    },
+    {
+      "player_name": "Fictional player 5",
+      "player_url": "demo-4",
+      "market": "PTS",
+      "side": "OVER",
+      "line": 19.5,
+      "filters": {}
+    }
+  ]
+}

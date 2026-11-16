@@ -1,0 +1,165 @@
+{
+  "threshold": 0.7,
+  "shared_dates": 343,
+  "skipped_dates": 230,
+  "evaluated_bets": 113,
+  "accepted_bets": 113,
+  "rejected_bets": 0,
+  "wins": 103,
+  "losses": 10,
+  "observed_win_rate": 0.911504424778761,
+  "mean_estimate": 0.9048768116899497,
+  "expected_wins": 102.25107972096431,
+  "legs_hit_counts": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 1,
+    "4": 9,
+    "5": 103
+  },
+  "pool_players": 15,
+  "calendar_dates": 486,
+  "insufficient_candidates_dates": 143,
+  "missing_selected_outcome_dates": 230,
+  "random_seed": 42,
+  "selection_rule": "One slip per date; uniformly sample five scheduled pool players with sufficient prior history before inspecting outcomes.",
+  "data_source": "real_player_pool\\picks.json",
+  "picks": [
+    {
+      "player_name": "LeBron James",
+      "player_url": "https://www.basketball-reference.com/players/j/jamesle01.html",
+      "csv": "jamesle01.csv",
+      "market": "PTS",
+      "side": "OVER",
+      "line": 9.5,
+      "filters": {}
+    },
+    {
+      "player_name": "Stephen Curry",
+      "player_url": "https://www.basketball-reference.com/players/c/curryst01.html",
+      "csv": "curryst01.csv",
+      "market": "PTS",
+      "side": "OVER",
+      "line": 9.5,
+      "filters": {}
+    },
+    {
+      "player_name": "Nikola Jokic",
+      "player_url": "https://www.basketball-reference.com/players/j/jokicni01.html",
+      "csv": "jokicni01.csv",
+      "market": "PTS",
+      "side": "OVER",
+      "line": 9.5,
+      "filters": {}
+    },
+    {
+      "player_name": "Jayson Tatum",
+      "player_url": "https://www.basketball-reference.com/players/t/tatumja01.html",
+      "csv": "tatumja01.csv",
+      "market": "PTS",
+      "side": "OVER",
+      "line": 9.5,
+      "filters": {}
+    },
+    {
+      "player_name": "Giannis Antetokounmpo",
+      "player_url": "https://www.basketball-reference.com/players/a/antetgi01.html",
+      "csv": "antetgi01.csv",
+      "market": "PTS",
+      "side": "OVER",
+      "line": 9.5,
+      "filters": {}
+    },
+    {
+      "player_name": "Kevin Durant",
+      "player_url": "https://www.basketball-reference.com/players/d/duranke01.html",
+      "csv": "duranke01.csv",
+      "market": "PTS",
+      "side": "OVER",
+      "line": 9.5,
+      "filters": {}
+    },
+    {
+      "player_name": "Devin Booker",
+      "player_url": "https://www.basketball-reference.com/players/b/bookede01.html",
+      "csv": "bookede01.csv",
+      "market": "PTS",
+      "side": "OVER",
+      "line": 9.5,
+      "filters": {}
+    },
+    {
+      "player_name": "Luka Doncic",
+      "player_url": "https://www.basketball-reference.com/players/d/doncilu01.html",
+      "csv": "doncilu01.csv",
+      "market": "PTS",
+      "side": "OVER",
+      "line": 9.5,
+      "filters": {}
+    },
+    {
+      "player_name": "Shai Gilgeous-Alexander",
+      "player_url": "https://www.basketball-reference.com/players/g/gilgesh01.html",
+      "csv": "gilgesh01.csv",
+      "market": "PTS",
+      "side": "OVER",
+      "line": 9.5,
+      "filters": {}
+    },
+    {
+      "player_name": "Damian Lillard",
+      "player_url": "https://www.basketball-reference.com/players/l/lillada01.html",
+      "csv": "lillada01.csv",
+      "market": "PTS",
+      "side": "OVER",
+      "line": 9.5,
+      "filters": {}
+    },
+    {
+      "player_name": "Joel Embiid",
+      "player_url": "https://www.basketball-reference.com/players/e/embiijo01.html",
+      "csv": "embiijo01.csv",
+      "market": "PTS",
+      "side": "OVER",
+      "line": 9.5,
+      "filters": {}
+    },
+    {
+      "player_name": "Donovan Mitchell",
+      "player_url": "https://www.basketball-reference.com/players/m/mitchdo01.html",
+      "csv": "mitchdo01.csv",
+      "market": "PTS",
+      "side": "OVER",
+      "line": 9.5,
+      "filters": {}
+    },
+    {
+      "player_name": "Jalen Brunson",
+      "player_url": "https://www.basketball-reference.com/players/b/brunsja01.html",
+      "csv": "brunsja01.csv",
+      "market": "PTS",
+      "side": "OVER",
+      "line": 9.5,
+      "filters": {}
+    },
+    {
+      "player_name": "De'Aaron Fox",
+      "player_url": "https://www.basketball-reference.com/players/f/foxde01.html",
+      "csv": "foxde01.csv",
+      "market": "PTS",
+      "side": "OVER",
+      "line": 9.5,
+      "filters": {}
+    },
+    {
+      "player_name": "Anthony Edwards",
+      "player_url": "https://www.basketball-reference.com/players/e/edwaran01.html",
+      "csv": "edwaran01.csv",
+      "market": "PTS",
+      "side": "OVER",
+      "line": 9.5,
+      "filters": {}
+    }
+  ]
+}

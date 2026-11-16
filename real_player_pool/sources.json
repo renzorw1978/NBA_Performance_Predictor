@@ -1,0 +1,382 @@
+{
+  "description": "Actual regular-season player logs; fixed example 10+ point legs.",
+  "sources": [
+    {
+      "player": "LeBron James",
+      "season": 2023,
+      "url": "https://www.basketball-reference.com/players/j/jamesle01/gamelog/2023",
+      "downloaded_at_utc": "2026-11-16T20:59:55.199626+00:00",
+      "rows": 82,
+      "games_with_points": 55
+    },
+    {
+      "player": "LeBron James",
+      "season": 2024,
+      "url": "https://www.basketball-reference.com/players/j/jamesle01/gamelog/2024",
+      "downloaded_at_utc": "2026-11-16T20:54:17.182420+00:00",
+      "rows": 82,
+      "games_with_points": 71
+    },
+    {
+      "player": "LeBron James",
+      "season": 2025,
+      "url": "https://www.basketball-reference.com/players/j/jamesle01/gamelog/2025",
+      "downloaded_at_utc": "2026-11-16T20:54:19.373837+00:00",
+      "rows": 82,
+      "games_with_points": 70
+    },
+    {
+      "player": "Stephen Curry",
+      "season": 2023,
+      "url": "https://www.basketball-reference.com/players/c/curryst01/gamelog/2023",
+      "downloaded_at_utc": "2026-11-16T20:59:57.372495+00:00",
+      "rows": 82,
+      "games_with_points": 56
+    },
+    {
+      "player": "Stephen Curry",
+      "season": 2024,
+      "url": "https://www.basketball-reference.com/players/c/curryst01/gamelog/2024",
+      "downloaded_at_utc": "2026-11-16T20:54:22.276289+00:00",
+      "rows": 82,
+      "games_with_points": 74
+    },
+    {
+      "player": "Stephen Curry",
+      "season": 2025,
+      "url": "https://www.basketball-reference.com/players/c/curryst01/gamelog/2025",
+      "downloaded_at_utc": "2026-11-16T20:54:24.454231+00:00",
+      "rows": 82,
+      "games_with_points": 70
+    },
+    {
+      "player": "Nikola Jokic",
+      "season": 2023,
+      "url": "https://www.basketball-reference.com/players/j/jokicni01/gamelog/2023",
+      "downloaded_at_utc": "2026-11-16T21:00:00.297099+00:00",
+      "rows": 82,
+      "games_with_points": 69
+    },
+    {
+      "player": "Nikola Jokic",
+      "season": 2024,
+      "url": "https://www.basketball-reference.com/players/j/jokicni01/gamelog/2024",
+      "downloaded_at_utc": "2026-11-16T20:54:26.613572+00:00",
+      "rows": 82,
+      "games_with_points": 79
+    },
+    {
+      "player": "Nikola Jokic",
+      "season": 2025,
+      "url": "https://www.basketball-reference.com/players/j/jokicni01/gamelog/2025",
+      "downloaded_at_utc": "2026-11-16T20:54:28.779108+00:00",
+      "rows": 82,
+      "games_with_points": 70
+    },
+    {
+      "player": "Jayson Tatum",
+      "season": 2023,
+      "url": "https://www.basketball-reference.com/players/t/tatumja01/gamelog/2023",
+      "downloaded_at_utc": "2026-11-16T21:00:02.471002+00:00",
+      "rows": 82,
+      "games_with_points": 74
+    },
+    {
+      "player": "Jayson Tatum",
+      "season": 2024,
+      "url": "https://www.basketball-reference.com/players/t/tatumja01/gamelog/2024",
+      "downloaded_at_utc": "2026-11-16T20:54:31.687856+00:00",
+      "rows": 82,
+      "games_with_points": 74
+    },
+    {
+      "player": "Jayson Tatum",
+      "season": 2025,
+      "url": "https://www.basketball-reference.com/players/t/tatumja01/gamelog/2025",
+      "downloaded_at_utc": "2026-11-16T20:54:33.857710+00:00",
+      "rows": 82,
+      "games_with_points": 72
+    },
+    {
+      "player": "Giannis Antetokounmpo",
+      "season": 2023,
+      "url": "https://www.basketball-reference.com/players/a/antetgi01/gamelog/2023",
+      "downloaded_at_utc": "2026-11-16T21:00:05.510657+00:00",
+      "rows": 82,
+      "games_with_points": 63
+    },
+    {
+      "player": "Giannis Antetokounmpo",
+      "season": 2024,
+      "url": "https://www.basketball-reference.com/players/a/antetgi01/gamelog/2024",
+      "downloaded_at_utc": "2026-11-16T20:54:36.682239+00:00",
+      "rows": 82,
+      "games_with_points": 73
+    },
+    {
+      "player": "Giannis Antetokounmpo",
+      "season": 2025,
+      "url": "https://www.basketball-reference.com/players/a/antetgi01/gamelog/2025",
+      "downloaded_at_utc": "2026-11-16T20:54:39.773444+00:00",
+      "rows": 82,
+      "games_with_points": 67
+    },
+    {
+      "player": "Kevin Durant",
+      "season": 2023,
+      "url": "https://www.basketball-reference.com/players/d/duranke01/gamelog/2023",
+      "downloaded_at_utc": "2026-11-16T21:00:07.673681+00:00",
+      "rows": 80,
+      "games_with_points": 47
+    },
+    {
+      "player": "Kevin Durant",
+      "season": 2024,
+      "url": "https://www.basketball-reference.com/players/d/duranke01/gamelog/2024",
+      "downloaded_at_utc": "2026-11-16T20:57:32.428039+00:00",
+      "rows": 82,
+      "games_with_points": 75
+    },
+    {
+      "player": "Kevin Durant",
+      "season": 2025,
+      "url": "https://www.basketball-reference.com/players/d/duranke01/gamelog/2025",
+      "downloaded_at_utc": "2026-11-16T20:57:34.613372+00:00",
+      "rows": 82,
+      "games_with_points": 62
+    },
+    {
+      "player": "Devin Booker",
+      "season": 2023,
+      "url": "https://www.basketball-reference.com/players/b/bookede01/gamelog/2023",
+      "downloaded_at_utc": "2026-11-16T21:00:09.849123+00:00",
+      "rows": 82,
+      "games_with_points": 53
+    },
+    {
+      "player": "Devin Booker",
+      "season": 2024,
+      "url": "https://www.basketball-reference.com/players/b/bookede01/gamelog/2024",
+      "downloaded_at_utc": "2026-11-16T20:57:37.644406+00:00",
+      "rows": 82,
+      "games_with_points": 68
+    },
+    {
+      "player": "Devin Booker",
+      "season": 2025,
+      "url": "https://www.basketball-reference.com/players/b/bookede01/gamelog/2025",
+      "downloaded_at_utc": "2026-11-16T20:57:40.373974+00:00",
+      "rows": 82,
+      "games_with_points": 75
+    },
+    {
+      "player": "Luka Doncic",
+      "season": 2023,
+      "url": "https://www.basketball-reference.com/players/d/doncilu01/gamelog/2023",
+      "downloaded_at_utc": "2026-11-16T21:00:12.523660+00:00",
+      "rows": 82,
+      "games_with_points": 66
+    },
+    {
+      "player": "Luka Doncic",
+      "season": 2024,
+      "url": "https://www.basketball-reference.com/players/d/doncilu01/gamelog/2024",
+      "downloaded_at_utc": "2026-11-16T20:57:42.573262+00:00",
+      "rows": 82,
+      "games_with_points": 70
+    },
+    {
+      "player": "Luka Doncic",
+      "season": 2025,
+      "url": "https://www.basketball-reference.com/players/d/doncilu01/gamelog/2025",
+      "downloaded_at_utc": "2026-11-16T20:57:45.453297+00:00",
+      "rows": 84,
+      "games_with_points": 50
+    },
+    {
+      "player": "Shai Gilgeous-Alexander",
+      "season": 2023,
+      "url": "https://www.basketball-reference.com/players/g/gilgesh01/gamelog/2023",
+      "downloaded_at_utc": "2026-11-16T21:00:14.672621+00:00",
+      "rows": 82,
+      "games_with_points": 68
+    },
+    {
+      "player": "Shai Gilgeous-Alexander",
+      "season": 2024,
+      "url": "https://www.basketball-reference.com/players/g/gilgesh01/gamelog/2024",
+      "downloaded_at_utc": "2026-11-16T20:57:47.601321+00:00",
+      "rows": 82,
+      "games_with_points": 75
+    },
+    {
+      "player": "Shai Gilgeous-Alexander",
+      "season": 2025,
+      "url": "https://www.basketball-reference.com/players/g/gilgesh01/gamelog/2025",
+      "downloaded_at_utc": "2026-11-16T20:57:49.854225+00:00",
+      "rows": 82,
+      "games_with_points": 76
+    },
+    {
+      "player": "Damian Lillard",
+      "season": 2023,
+      "url": "https://www.basketball-reference.com/players/l/lillada01/gamelog/2023",
+      "downloaded_at_utc": "2026-11-16T21:00:17.358788+00:00",
+      "rows": 82,
+      "games_with_points": 58
+    },
+    {
+      "player": "Damian Lillard",
+      "season": 2024,
+      "url": "https://www.basketball-reference.com/players/l/lillada01/gamelog/2024",
+      "downloaded_at_utc": "2026-11-16T20:57:52.997998+00:00",
+      "rows": 82,
+      "games_with_points": 73
+    },
+    {
+      "player": "Damian Lillard",
+      "season": 2025,
+      "url": "https://www.basketball-reference.com/players/l/lillada01/gamelog/2025",
+      "downloaded_at_utc": "2026-11-16T20:57:55.160709+00:00",
+      "rows": 82,
+      "games_with_points": 58
+    },
+    {
+      "player": "Joel Embiid",
+      "season": 2023,
+      "url": "https://www.basketball-reference.com/players/e/embiijo01/gamelog/2023",
+      "downloaded_at_utc": "2026-11-16T21:00:19.534011+00:00",
+      "rows": 82,
+      "games_with_points": 66
+    },
+    {
+      "player": "Joel Embiid",
+      "season": 2024,
+      "url": "https://www.basketball-reference.com/players/e/embiijo01/gamelog/2024",
+      "downloaded_at_utc": "2026-11-16T20:57:57.989693+00:00",
+      "rows": 82,
+      "games_with_points": 39
+    },
+    {
+      "player": "Joel Embiid",
+      "season": 2025,
+      "url": "https://www.basketball-reference.com/players/e/embiijo01/gamelog/2025",
+      "downloaded_at_utc": "2026-11-16T20:58:00.664185+00:00",
+      "rows": 82,
+      "games_with_points": 19
+    },
+    {
+      "player": "Donovan Mitchell",
+      "season": 2023,
+      "url": "https://www.basketball-reference.com/players/m/mitchdo01/gamelog/2023",
+      "downloaded_at_utc": "2026-11-16T21:00:22.438205+00:00",
+      "rows": 82,
+      "games_with_points": 68
+    },
+    {
+      "player": "Donovan Mitchell",
+      "season": 2024,
+      "url": "https://www.basketball-reference.com/players/m/mitchdo01/gamelog/2024",
+      "downloaded_at_utc": "2026-11-16T20:58:03.681104+00:00",
+      "rows": 82,
+      "games_with_points": 55
+    },
+    {
+      "player": "Donovan Mitchell",
+      "season": 2025,
+      "url": "https://www.basketball-reference.com/players/m/mitchdo01/gamelog/2025",
+      "downloaded_at_utc": "2026-11-16T20:58:05.875633+00:00",
+      "rows": 82,
+      "games_with_points": 71
+    },
+    {
+      "player": "Jalen Brunson",
+      "season": 2023,
+      "url": "https://www.basketball-reference.com/players/b/brunsja01/gamelog/2023",
+      "downloaded_at_utc": "2026-11-16T21:00:25.351542+00:00",
+      "rows": 82,
+      "games_with_points": 68
+    },
+    {
+      "player": "Jalen Brunson",
+      "season": 2024,
+      "url": "https://www.basketball-reference.com/players/b/brunsja01/gamelog/2024",
+      "downloaded_at_utc": "2026-11-16T20:58:08.842342+00:00",
+      "rows": 82,
+      "games_with_points": 77
+    },
+    {
+      "player": "Jalen Brunson",
+      "season": 2025,
+      "url": "https://www.basketball-reference.com/players/b/brunsja01/gamelog/2025",
+      "downloaded_at_utc": "2026-11-16T20:58:11.024889+00:00",
+      "rows": 82,
+      "games_with_points": 65
+    },
+    {
+      "player": "De'Aaron Fox",
+      "season": 2023,
+      "url": "https://www.basketball-reference.com/players/f/foxde01/gamelog/2023",
+      "downloaded_at_utc": "2026-11-16T21:00:28.263395+00:00",
+      "rows": 82,
+      "games_with_points": 73
+    },
+    {
+      "player": "De'Aaron Fox",
+      "season": 2024,
+      "url": "https://www.basketball-reference.com/players/f/foxde01/gamelog/2024",
+      "downloaded_at_utc": "2026-11-16T20:58:13.761539+00:00",
+      "rows": 82,
+      "games_with_points": 74
+    },
+    {
+      "player": "De'Aaron Fox",
+      "season": 2025,
+      "url": "https://www.basketball-reference.com/players/f/foxde01/gamelog/2025",
+      "downloaded_at_utc": "2026-11-16T20:58:15.927394+00:00",
+      "rows": 84,
+      "games_with_points": 62
+    },
+    {
+      "player": "Anthony Edwards",
+      "season": 2023,
+      "url": "https://www.basketball-reference.com/players/e/edwaran01/gamelog/2023",
+      "downloaded_at_utc": "2026-11-16T21:00:30.527181+00:00",
+      "rows": 82,
+      "games_with_points": 79
+    },
+    {
+      "player": "Anthony Edwards",
+      "season": 2024,
+      "url": "https://www.basketball-reference.com/players/e/edwaran01/gamelog/2024",
+      "downloaded_at_utc": "2026-11-16T20:58:18.821240+00:00",
+      "rows": 82,
+      "games_with_points": 79
+    },
+    {
+      "player": "Anthony Edwards",
+      "season": 2025,
+      "url": "https://www.basketball-reference.com/players/e/edwaran01/gamelog/2025",
+      "downloaded_at_utc": "2026-11-16T20:58:20.987018+00:00",
+      "rows": 82,
+      "games_with_points": 79
+    }
+  ],
+  "sha256": {
+    "jamesle01.csv": "341e79c3af1bcd2a69109bf9d75eaaed826e1e4b1e8b82658e45b3905fafb5b5",
+    "curryst01.csv": "0b972b261d189cbe395b38474544acc9a88fc9fbdc72aed10b3ee9313943439e",
+    "jokicni01.csv": "219e9e9f5c00af248c97cdb523113a224ec41d963ee1b6d2d456118895c0d827",
+    "tatumja01.csv": "c017aa23a8e000f0e2388d7df845f50f0a7b4a288ceae6a35b6b5fdf6410bd67",
+    "antetgi01.csv": "482b35b0823b42554148a779209c7ccf2251ad1b7cb5b6b1eb68178005bcbe07",
+    "duranke01.csv": "939b75aed4e981a185f50622beec2c31582e66aaef2574e752c2aaaee7ce3d6a",
+    "bookede01.csv": "ca6b853431dd9a4d0c486f39d57288b0a9c6a49b0d8a2aa3581195f710a266e4",
+    "doncilu01.csv": "fcf44cd8e5f771fe30eaf1522c1bed0431dcb6c551363807fd98cacedc058f5b",
+    "gilgesh01.csv": "34307fe494e1fd81388dd0b2a451032336f2c6dd364d6990b8ea935e7dbd6578",
+    "lillada01.csv": "eac56ca0ad696ee662ac25cd153aad7f7cc143ad38d60f4d9ab576309676d7c7",
+    "embiijo01.csv": "49d7563b9a3285d08321ab4a2f49c5ac1cb78463da493408551f31232dfacb3e",
+    "mitchdo01.csv": "54258751f07a345fe04412bfe03c600c23ae57fd20a198b0eb06191789876369",
+    "brunsja01.csv": "f04c763389101db0dadc1d3deadd683e01fb2a54fef61e59ef026cc1cb3babb6",
+    "foxde01.csv": "e2dc625d223db1a75a3841e809fdbc80bb31429bac38bb562a8b4856bf9cb985",
+    "edwaran01.csv": "bb3e38b6b1544ae62d9aa1f82108673850b67deb1eca53a197ed0192aee5e9aa"
+  }
+}

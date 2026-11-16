@@ -1,0 +1,69 @@
+{
+  "threshold": 0.7,
+  "shared_dates": 23,
+  "skipped_dates": 16,
+  "evaluated_bets": 7,
+  "accepted_bets": 7,
+  "rejected_bets": 0,
+  "wins": 7,
+  "losses": 0,
+  "observed_win_rate": 1.0,
+  "mean_estimate": 0.8954288364417637,
+  "expected_wins": 6.268001855092346,
+  "legs_hit_counts": {
+    "0": 0,
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 7
+  },
+  "data_source": "real_player_data\\picks.json",
+  "picks": [
+    {
+      "player_name": "LeBron James",
+      "player_url": "https://www.basketball-reference.com/players/j/jamesle01.html",
+      "csv": "jamesle01.csv",
+      "market": "PTS",
+      "side": "OVER",
+      "line": 9.5,
+      "filters": {}
+    },
+    {
+      "player_name": "Stephen Curry",
+      "player_url": "https://www.basketball-reference.com/players/c/curryst01.html",
+      "csv": "curryst01.csv",
+      "market": "PTS",
+      "side": "OVER",
+      "line": 9.5,
+      "filters": {}
+    },
+    {
+      "player_name": "Nikola Jokic",
+      "player_url": "https://www.basketball-reference.com/players/j/jokicni01.html",
+      "csv": "jokicni01.csv",
+      "market": "PTS",
+      "side": "OVER",
+      "line": 9.5,
+      "filters": {}
+    },
+    {
+      "player_name": "Jayson Tatum",
+      "player_url": "https://www.basketball-reference.com/players/t/tatumja01.html",
+      "csv": "tatumja01.csv",
+      "market": "PTS",
+      "side": "OVER",
+      "line": 9.5,
+      "filters": {}
+    },
+    {
+      "player_name": "Giannis Antetokounmpo",
+      "player_url": "https://www.basketball-reference.com/players/a/antetgi01.html",
+      "csv": "antetgi01.csv",
+      "market": "PTS",
+      "side": "OVER",
+      "line": 9.5,
+      "filters": {}
+    }
+  ]
+}
